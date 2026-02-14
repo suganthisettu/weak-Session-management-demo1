@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donation App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #b30000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        h2 {
+            color: #b30000;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: #b30000;
+            color: white;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #800000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .search-box {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Blood Donation App
+</header>
+
+<div class="container">
+    <h2>Donor Registration</h2>
+
+    <label>Name</label>
+    <input type="text" id="name">
+
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <label>Blood Group</label>
+    <select id="bloodGroup">
+        <option value="">Select</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+    </select>
+
+    <label>Contact Number</label>
+    <input type="text" id="contact">
+
+    <button onclick="addDonor()">Register Donor</button>
+
+    <div class="search-box">
+        <h2>Search Donors</h2>
+        <select id="searchGroup" onchange="searchDonor()">
+            <option value="">All Blood Groups</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Blood Group</th>
+                <th>Contact</th>
+            </tr>
+        </thead>
+        <tbody id="donorTable">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    let donors = [];
+
+    function addDonor() {
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let bloodGroup = document.getElementById("bloodGroup").value;
+        let contact = document.getElementById("contact").value;
+
+        if (name === "" || age === "" || bloodGroup === "" || contact === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        let donor = {
+            name: name,
+            age: age,
+            bloodGroup: bloodGroup,
+            contact: contact
+        };
+
+        donors.push(donor);
+        displayDonors(donors);
+
+        document.getElementById("name").value = "";
+        document.getElementById("age").value = "";
+        document.getElementById("bloodGroup").value = "";
+        document.getElementById("contact").value = "";
+    }
+
+    function displayDonors(list) {
+        let table = document.getElementById("donorTable");
+        table.innerHTML = "";
+
+        list.forEach(d => {
+            let row = `<tr>
+                <td>${d.name}</td>
+                <td>${d.age}</td>
+                <td>${d.bloodGroup}</td>
+                <td>${d.contact}</td>
+            </tr>`;
+            table.innerHTML += row;
+        });
+    }
+
+    function searchDonor() {
+        let group = document.getElementById("searchGroup").value;
+        if (group === "") {
+            displayDonors(donors);
+        } else {
+            let filtered = donors.filter(d => d.bloodGroup === group);
+            displayDonors(filtered);
+        }
+    }
+</script>
+
+</body>
+</html>
